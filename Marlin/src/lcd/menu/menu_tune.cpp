@@ -113,6 +113,10 @@ void menu_tune() {
   //
   // EDIT_ITEM(int3, MSG_SPEED, &motion.feedrate_percentage, SPEED_EDIT_MIN, SPEED_EDIT_MAX);
 
+  #if ENABLED(FEEDRATE_PRINTING_LIMIT)
+    EDIT_ITEM_FAST(float5, MSG_MAX_PRINTING_SPEED, &planner.max_printing_feedrate_mm_s, 0, std::max(planner.settings.max_feedrate_mm_s[0]*1.414, planner.settings.max_feedrate_mm_s[1]*1.414));
+  #endif
+
   #if ENABLED(VOLUMETRIC_EXTRUDER_LIMIT)
     EDIT_ITEM_FAST(float42_52, MSG_VOLUMETRIC_LIMIT, &planner.volumetric_extruder_limit[motion.extruder], 0.0f, float(VOLUMETRIC_EXTRUDER_LIMIT_MAX), planner.calculate_volumetric_extruder_limits);
     #if HAS_MULTI_EXTRUDER
